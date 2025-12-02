@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Wisata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card-custom { box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: none; }
+        .header-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 0; margin-bottom: 30px;}
+    </style>
+</head>
+<body>
+
+    <div class="header-bg text-center">
+        <h1>🌴 Smart Travel Recommender</h1>
+        <p>Temukan destinasi selanjutnya berdasarkan tempat yang Anda sukai</p>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                
+                <div class="card card-custom p-4 mb-4">
+                    <form method="POST" action="/">
+                        <div class="mb-3">
+                            <label for="tempat" class="form-label fw-bold">Pilih Tempat Wisata Favorit Anda:</label>
+                            <select name="tempat" class="form-select" required>
+                                <option value="" disabled selected>-- Pilih Lokasi --</option>
+                                {% for tempat in list_wisata %}
+                                    <option value="{{ tempat }}" {% if selected == tempat %}selected{% endif %}>
+                                        {{ tempat }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Cari Rekomendasi 🔍</button>
+                    </form>
+                </div>
+
+                {% if selected %}
+                    <h4 class="mb-3 text-center">Hasil untuk: <span class="text-primary">{{ selected }}</span></h4>
+                    
+                    {% if rekomendasi %}
+                        <div class="list-group">
+                            {% for item in rekomendasi %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-1">{{ item.nama }}</h5>
+                                    <small class="text-muted">Disukai user yang sama</small>
+                                </div>
+                                <span class="badge bg-success rounded-pill">{{ item.score }}% Cocok</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning text-center">
+                            Belum ada data rekomendasi yang cukup kuat untuk tempat ini.
+                        </div>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
